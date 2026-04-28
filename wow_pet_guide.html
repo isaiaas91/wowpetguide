@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WoW Pet Battle — Master Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96B;
+    --gold-dim: #8A6E2E;
+    --bg: #0D0F14;
+    --bg2: #141720;
+    --bg3: #1C2030;
+    --bg4: #242840;
+    --border: rgba(201,168,76,0.2);
+    --border-bright: rgba(201,168,76,0.5);
+    --text: #D4C9A8;
+    --text-dim: #8A8070;
+    --text-bright: #F0E6C8;
+    --red: #C84C4C;
+    --green: #4CAF7D;
+    --blue: #4C8AC8;
+    --purple: #8C4CC8;
+    --orange: #C87C4C;
+    --teal: #4CC8B8;
+    --s-tier: #FFD700;
+    --a-tier: #C0C0C0;
+    --b-tier: #CD7F32;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Crimson Text', Georgia, serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 80px 20px 60px;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,168,76,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(32px, 5vw, 64px);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 12px;
+    text-shadow: 0 0 60px rgba(201,168,76,0.3);
+  }
+  .hero-sub {
+    font-size: 18px;
+    color: var(--text-dim);
+    font-style: italic;
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+  .hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 12px;
+    border: 1px solid var(--border-bright);
+    border-radius: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(13,15,20,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .nav a {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    text-decoration: none;
+    padding: 16px 20px;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+  section { padding: 60px 0; border-bottom: 1px solid var(--border); }
+
+  .section-header { margin-bottom: 40px; }
+  .section-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold-dim);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(22px, 3vw, 36px);
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+  .section-desc { font-size: 16px; color: var(--text-dim); margin-top: 8px; font-style: italic; }
+
+  /* ── DIVIDER ── */
+  .ornament {
+    display: flex; align-items: center; gap: 12px;
+    margin: 32px 0;
+    color: var(--gold-dim);
+    font-size: 12px;
+  }
+  .ornament::before, .ornament::after {
+    content: ''; flex: 1; height: 1px; background: var(--border);
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: var(--border-bright); }
+
+  /* ── STEPS ── */
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .step {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 24px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .step:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .step-num {
+    font-family: 'Cinzel', serif;
+    font-size: 48px;
+    font-weight: 700;
+    color: rgba(201,168,76,0.12);
+    position: absolute;
+    top: 12px; right: 16px;
+    line-height: 1;
+  }
+  .step-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .step-body { font-size: 15px; line-height: 1.7; color: var(--text); }
+  .step-tip {
+    margin-top: 12px;
+    padding: 8px 12px;
+    background: rgba(201,168,76,0.06);
+    border-left: 2px solid var(--gold-dim);
+    font-size: 13px;
+    color: var(--text-dim);
+    font-style: italic;
+  }
+
+  /* ── XP TABLE ── */
+  .xp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media(max-width:640px){ .xp-grid { grid-template-columns: 1fr; } }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  thead th {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    text-align: left;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-bright);
+  }
+  tbody td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    vertical-align: top;
+  }
+  tbody tr:hover td { background: rgba(201,168,76,0.04); }
+  tbody tr:last-child td { border-bottom: none; }
+  td.highlight { color: var(--gold); font-weight: 600; }
+  td.green { color: var(--green); }
+  td.red { color: var(--red); }
+
+  /* ── PET RANKING ── */
+  .tier-section { margin-bottom: 48px; }
+  .tier-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .tier-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 700;
+    width: 52px; height: 52px;
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .tier-badge.s { background: rgba(255,215,0,0.15); color: var(--s-tier); border: 1px solid rgba(255,215,0,0.4); }
+  .tier-badge.a { background: rgba(192,192,192,0.12); color: var(--a-tier); border: 1px solid rgba(192,192,192,0.3); }
+  .tier-badge.b { background: rgba(205,127,50,0.12); color: var(--b-tier); border: 1px solid rgba(205,127,50,0.3); }
+  .tier-title { font-family: 'Cinzel', serif; font-size: 18px; color: var(--text-bright); }
+  .tier-sub { font-size: 14px; color: var(--text-dim); font-style: italic; }
+
+  .pet-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .pet-row {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 16px;
+    align-items: start;
+    transition: border-color 0.2s, background 0.2s;
+    cursor: default;
+  }
+  .pet-row:hover { border-color: var(--border-bright); background: var(--bg3); }
+
+  .pet-rank {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    padding-top: 2px;
+  }
+  .rank-1 { color: #FFD700; }
+  .rank-2 { color: #E8C96B; }
+  .rank-3 { color: #C9A84C; }
+  .rank-n { color: var(--text-dim); }
+
+  .pet-info { min-width: 0; }
+  .pet-name {
+    font-family: 'Cinzel', serif;
+    font-size: 17px;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .pet-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+  .tag {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+  }
+  .tag-type { background: rgba(201,168,76,0.1); color: var(--gold); border: 1px solid rgba(201,168,76,0.25); }
+  .tag-pve { background: rgba(76,175,125,0.12); color: var(--green); border: 1px solid rgba(76,175,125,0.3); }
+  .tag-pvp { background: rgba(200,76,76,0.12); color: var(--red); border: 1px solid rgba(200,76,76,0.3); }
+  .tag-both { background: rgba(76,138,200,0.12); color: var(--blue); border: 1px solid rgba(76,138,200,0.3); }
+
+  .pet-desc { font-size: 15px; line-height: 1.65; color: var(--text); margin-bottom: 12px; }
+
+  .pet-details { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+  @media(max-width:700px){ .pet-details { grid-template-columns: 1fr; } }
+
+  .detail-block { }
+  .detail-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    margin-bottom: 4px;
+  }
+  .detail-val { font-size: 14px; color: var(--text); line-height: 1.5; }
+  .detail-val strong { color: var(--gold); font-weight: 600; }
+
+  .ability-list { display: flex; flex-direction: column; gap: 4px; }
+  .ability-item {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding-left: 12px;
+    position: relative;
+  }
+  .ability-item::before {
+    content: '◆';
+    position: absolute; left: 0;
+    font-size: 7px;
+    color: var(--gold-dim);
+    top: 4px;
+  }
+  .ability-item strong { color: var(--teal); }
+
+  .pet-score {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .score-val {
+    font-family: 'Cinzel', serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .score-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  /* ── TYPE CHART ── */
+  .matchup-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .matchup-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px;
+    transition: border-color 0.2s;
+  }
+  .matchup-card:hover { border-color: var(--border-bright); }
+  .matchup-name {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold-light);
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+  .matchup-passive {
+    font-size: 12px;
+    color: var(--text-dim);
+    font-style: italic;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    border-left: 2px solid var(--gold-dim);
+    padding-left: 8px;
+  }
+  .matchup-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .matchup-label { font-size: 12px; color: var(--text-dim); font-family: 'Source Code Pro', monospace; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+  .match-tag {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 2px;
+    font-family: 'Source Code Pro', monospace;
+    letter-spacing: 1px;
+  }
+  .match-strong { background: rgba(76,175,125,0.15); color: #6DD9A0; border: 1px solid rgba(76,175,125,0.3); }
+  .match-weak { background: rgba(200,76,76,0.15); color: #E07070; border: 1px solid rgba(200,76,76,0.3); }
+  .match-dmg { background: rgba(76,138,200,0.15); color: #80B8F0; border: 1px solid rgba(76,138,200,0.3); }
+
+  /* ── POWER LEVELING ── */
+  .boost-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .boost-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px;
+    text-align: center;
+  }
+  .boost-icon { font-size: 28px; margin-bottom: 8px; }
+  .boost-pct {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    color: var(--gold);
+    font-weight: 700;
+    line-height: 1;
+  }
+  .boost-name { font-size: 14px; color: var(--text); margin: 4px 0 2px; font-weight: 600; }
+  .boost-how { font-size: 12px; color: var(--text-dim); font-style: italic; }
+
+  .squirt-box {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid var(--border-bright);
+    border-radius: 4px;
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .squirt-title {
+    font-family: 'Cinzel', serif;
+    font-size: 20px;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .squirt-desc { font-size: 15px; color: var(--text); line-height: 1.7; margin-bottom: 16px; }
+
+  /* ── TIPS ── */
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  .tip-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .tip-card:hover { border-color: var(--border-bright); }
+  .tip-icon { font-size: 20px; margin-bottom: 8px; }
+  .tip-title {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    color: var(--gold);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .tip-body { font-size: 14px; line-height: 1.7; color: var(--text); }
+
+  /* ── COMBOS ── */
+  .combo-list { display: flex; flex-direction: column; gap: 16px; }
+  .combo {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media(max-width:640px){ .combo { grid-template-columns: 1fr; } }
+  .combo-name {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+  .combo-pets { font-size: 13px; color: var(--teal); margin-bottom: 8px; font-family: 'Source Code Pro', monospace; }
+  .combo-how { font-size: 14px; color: var(--text); line-height: 1.65; }
+  .combo-use { }
+  .combo-use-label { font-family: 'Source Code Pro', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 4px; }
+  .combo-steps { list-style: none; padding: 0; }
+  .combo-steps li {
+    font-size: 13px;
+    color: var(--text-dim);
+    padding: 4px 0 4px 16px;
+    position: relative;
+    border-bottom: 1px solid rgba(201,168,76,0.06);
+  }
+  .combo-steps li:last-child { border-bottom: none; }
+  .combo-steps li::before { content: counter(step); counter-increment: step; position: absolute; left: 0; color: var(--gold-dim); font-family: 'Source Code Pro', monospace; font-size: 11px; top: 5px; }
+  .combo-steps { counter-reset: step; }
+
+  /* ── ADDONS ── */
+  .addon-list { display: flex; flex-direction: column; gap: 12px; }
+  .addon {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+    align-items: center;
+    transition: border-color 0.2s;
+  }
+  .addon:hover { border-color: var(--border-bright); }
+  .addon-priority {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+  .p-must { background: rgba(200,76,76,0.15); color: #E07070; border: 1px solid rgba(200,76,76,0.3); }
+  .p-high { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid var(--border-bright); }
+  .p-nice { background: rgba(76,138,200,0.12); color: var(--blue); border: 1px solid rgba(76,138,200,0.3); }
+  .addon-name { font-family: 'Cinzel', serif; font-size: 15px; color: var(--gold-light); margin-bottom: 3px; }
+  .addon-desc { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+  .addon-link { font-family: 'Source Code Pro', monospace; font-size: 10px; color: var(--gold-dim); text-decoration: none; }
+  .addon-link:hover { color: var(--gold); }
+
+  /* ── RESOURCES ── */
+  .resources-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .resource-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 18px;
+    text-decoration: none;
+    display: block;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .resource-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+  .resource-name { font-family: 'Cinzel', serif; font-size: 15px; color: var(--gold); margin-bottom: 4px; }
+  .resource-desc { font-size: 13px; color: var(--text-dim); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 48px 20px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+  }
+
+  /* ── UTIL ── */
+  .gold { color: var(--gold); }
+  .dim { color: var(--text-dim); }
+  .green { color: var(--green); }
+  .red { color: var(--red); }
+  .teal { color: var(--teal); }
+
+  .mt-s { margin-top: 12px; }
+  .mt-m { margin-top: 24px; }
+  .mt-l { margin-top: 40px; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">The Definitive Reference · Updated 2025–2026</div>
+  <h1 class="hero-title">WoW Pet Battle<br>Master Guide</h1>
+  <p class="hero-sub">Everything you need to dominate every trainer, crush PvP queues, and build the perfect collection.</p>
+  <div class="hero-badges">
+    <span class="badge">Leveling 1–25</span>
+    <span class="badge">Full Tier List</span>
+    <span class="badge">Type Matchups</span>
+    <span class="badge">Power Combos</span>
+    <span class="badge">Best Addons</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#leveling" class="active">Leveling</a>
+  <a href="#powerlevel">Power Leveling</a>
+  <a href="#pets">Pet Rankings</a>
+  <a href="#matchups">Type Chart</a>
+  <a href="#combos">Top Combos</a>
+  <a href="#tips">Pro Tips</a>
+  <a href="#addons">Addons</a>
+  <a href="#resources">Resources</a>
+</nav>
+
+<!-- ════════════════════════════════════════ -->
+<!-- LEVELING -->
+<!-- ════════════════════════════════════════ -->
+<section id="leveling">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter I</div>
+      <h2 class="section-title">Getting Your First Pet to Level 25</h2>
+      <p class="section-desc">Follow this path in order. Don't skip ahead — each step sets you up for the next.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-title">Get Your License</div>
+        <div class="step-body">Visit <strong class="gold">Audrey Burnhep</strong> (Alliance, Stormwind — 69,24) or <strong class="gold">Varzok</strong> (Horde, Orgrimmar — 52,59). Learn Battle Pet Training for 10g. This unlocks battling across ALL your characters automatically.</div>
+        <div class="step-tip">Requires character level 5+. Start with Beast or Mechanical pets — they counter the early trainers you'll face.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-title">First Tamer Quest Chain</div>
+        <div class="step-body">Do the introductory quests — level a pet to 3, unlock your 2nd team slot, then your 3rd. Your first fights are against Julia Stevens (Alliance) or Zunta (Horde). These are your training wheels — don't skip the XP.</div>
+        <div class="step-tip">Tamer NPC fights give 5× more XP than wild pet battles. Always prioritize them.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-title">Tamer Circuit: Zones 1–12</div>
+        <div class="step-body">Work through zone tamers in order: <strong class="gold">Elwynn → Westfall → Redridge → Duskwood → Loch Modan → Wetlands</strong> (Alliance), or Kalimdor equivalent zones (Horde). Stay within 3 levels of each tamer's pets.</div>
+        <div class="step-tip">Come back daily. Every tamer resets. Replaying yesterday's tamers stacks XP fast.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">04</div>
+        <div class="step-title">Capture Strategically</div>
+        <div class="step-body">As you travel, always be catching. You need diversity — a Beast, Mechanical, Undead, Aquatic, and Elemental at minimum. Always hunt for <strong class="gold">Rare (blue)</strong> quality. Bring a pet down to under 35% HP then use your Trap ability.</div>
+        <div class="step-tip">Wild pets caught at 16–20 lose 1 level; at 21–25 they lose 2. Factor this in when catching.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">05</div>
+        <div class="step-title">Tamer Circuit: 12–22</div>
+        <div class="step-body">Push into higher zones: <strong class="gold">Outland tamers → Northrend tamers → Cataclysm tamers → Pandaria tamers</strong>. Each new continent introduces tougher teams. Check your type counters before each fight.</div>
+        <div class="step-tip">Unlock Outland tamers: talk to Zidormi in Blasted Lands to revert pre-Legion phasing.</div>
+      </div>
+
+      <div class="step">
+        <div class="step-num">06</div>
+        <div class="step-title">Carry Method: 22–25</div>
+        <div class="step-body">Put a high-level carry pet (lvl 25) in slot 1, your leveling pet in slot 2. Start the fight, <strong class="gold">immediately swap in your leveling pet for one move, then swap back</strong>. It gets full fight XP without being in danger. Repeat with Pandaria or WoD tamers.</div>
+        <div class="step-tip">If your leveling pet is level 1, do this with Squirt or repeatable Legion tamers for maximum efficiency.</div>
+      </div>
+    </div>
+
+    <div class="ornament">✦ Quality Tiers ✦</div>
+
+    <div class="card mt-s">
+      <table>
+        <thead>
+          <tr><th>Quality</th><th>Color</th><th>Stat Bonus</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="red">Poor</td><td class="red">Grey</td><td>Baseline −10%</td><td>Avoid — no reason to level these</td></tr>
+          <tr><td>Common</td><td class="dim">White</td><td>Baseline</td><td>Fine for testing, replace with better</td></tr>
+          <tr><td class="green">Uncommon</td><td class="green">Green</td><td>+3–5% all stats</td><td>Acceptable, not ideal</td></tr>
+          <tr><td class="highlight">Rare</td><td class="gold">Blue</td><td>+10% all stats</td><td><strong>Always target this. The biggest free power spike.</strong></td></tr>
+          <tr><td style="color:var(--purple)">Epic</td><td style="color:var(--purple)">Purple</td><td>+15% all stats</td><td>NPC-only quality, not obtainable by players</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="ornament">✦ Battle Stones ✦</div>
+
+    <div class="card">
+      <p style="font-size:15px; line-height:1.7; color:var(--text);">
+        <strong class="gold">Battle Stones</strong> are consumables that upgrade a pet's quality. <strong class="teal">Family-specific stones</strong> (e.g. Flawless Beast Battle-Stone) upgrade any pet of that family. <strong class="teal">General Shiny Stones</strong> work on any pet. They drop from Tamer dailies, the Sack of Pet Supplies, and PvP rewards.<br><br>
+        <strong>Rule:</strong> Save Battle Stones for pets that only come in Common quality (vendor pets, crafted pets, most TCG pets). Never use them on wild pets you can re-catch as a natural Rare.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- POWER LEVELING -->
+<!-- ════════════════════════════════════════ -->
+<section id="powerlevel">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter II</div>
+      <h2 class="section-title">Power Leveling — 1 to 25 Fast</h2>
+      <p class="section-desc">Once you have one level 25 carry pet, this is how you mass-level everything else.</p>
+    </div>
+
+    <div class="squirt-box">
+      <div class="squirt-title">⭐ Squirt — The Crown Jewel of Pet Leveling</div>
+      <div class="squirt-desc">
+        Squirt is a Draenei pet tamer in your <strong class="gold">Garrison Menagerie</strong> (Warlords of Draenor). She is unique because she can be challenged unlimited times per day, grants 5× standard XP, and has a free healing NPC right next to her. You'll need a Level 3 Garrison. She appears on a <strong class="gold">15-day rotation</strong> — track her at wow-petguide.com/squirt.<br><br>
+        When the <strong class="gold">Pet Battle Bonus Event</strong> calendar week overlaps with Squirt being available, that's called <strong class="gold">Super Squirt Day</strong> — the most powerful pet leveling opportunity in the game. With all boosts, a pet goes from level 1 → 25 in just 2 fights.
+      </div>
+      <table>
+        <thead>
+          <tr><th>Boosts Active</th><th>Fights to Reach Level 25</th><th>Best Path</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>None</td><td class="dim">5 fights</td><td>—</td></tr>
+          <tr><td>Safari Hat only</td><td class="dim">4 fights</td><td>—</td></tr>
+          <tr><td>Both Treats, no Hat</td><td class="highlight">3 fights</td><td>1 → 16 → 23 → 25</td></tr>
+          <tr><td>Pet Battle Bonus Event + Safari Hat</td><td class="highlight">2 fights</td><td>1 → 17 → 25</td></tr>
+          <tr><td class="gold">All boosts (Super Squirt Day)</td><td class="green">2 fights</td><td>1 → 19 → 25 🔥</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-header" style="margin-bottom:24px;">
+      <div class="section-label">XP Boosts</div>
+      <h3 style="font-family:'Cinzel',serif; font-size:20px; color:var(--gold-light);">Stack Every Modifier You Can</h3>
+    </div>
+
+    <div class="boost-grid">
+      <div class="boost-card">
+        <div class="boost-icon">🎩</div>
+        <div class="boost-pct">+10%</div>
+        <div class="boost-name">Safari Hat</div>
+        <div class="boost-how">Complete Tamer achievements (Eastern Kingdoms, Kalimdor, Outland, Northrend, Pandaria Safari)</div>
+      </div>
+      <div class="boost-card">
+        <div class="boost-icon">🍖</div>
+        <div class="boost-pct">+25%</div>
+        <div class="boost-name">Lesser Pet Treat</div>
+        <div class="boost-how">Darkmoon Faire vendor — 1 Prize Ticket. Lasts 1 hour.</div>
+      </div>
+      <div class="boost-card">
+        <div class="boost-icon">🍗</div>
+        <div class="boost-pct">+50%</div>
+        <div class="boost-name">Pet Treat</div>
+        <div class="boost-how">Darkmoon Faire vendor — 10 Prize Tickets. Lasts 1 hour. Stacks with Lesser.</div>
+      </div>
+      <div class="boost-card">
+        <div class="boost-icon">📅</div>
+        <div class="boost-pct">+100%</div>
+        <div class="boost-name">Pet Battle Bonus Event</div>
+        <div class="boost-how">Weekly calendar event. Watch for it — this is your signal to grind.</div>
+      </div>
+      <div class="boost-card">
+        <div class="boost-icon">💎</div>
+        <div class="boost-pct">Instant 25</div>
+        <div class="boost-name">Battle-Training Stone</div>
+        <div class="boost-how">Reward from building Garrison Menagerie. One free max-level pet instantly.</div>
+      </div>
+      <div class="boost-card">
+        <div class="boost-icon">⚗️</div>
+        <div class="boost-pct">Instant 25</div>
+        <div class="boost-name">Flawless Battle-Stone (Family)</div>
+        <div class="boost-how">From Tamer daily Sack of Pet Supplies. Use on vendor/drop pets only.</div>
+      </div>
+    </div>
+
+    <div class="ornament">✦ Alternative Power-Leveling Spots ✦</div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>Location / NPC</th><th>XP Multiplier</th><th>Repeatable?</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="gold">Squirt (Garrison Menagerie)</td><td class="green">5×</td><td class="green">Unlimited per day</td><td>Best in the game. Free healer next to her.</td></tr>
+          <tr><td class="gold">Legion World Quest Tamers</td><td class="green">5×</td><td class="green">Multiple per day</td><td>Appear randomly. Also grant character XP.</td></tr>
+          <tr><td>Pandaria Tamer Dailies</td><td>5×</td><td>Once per day each</td><td>Multiple tamers = good daily loop.</td></tr>
+          <tr><td>WoD Tamer Dailies</td><td>5×</td><td>Once per day each</td><td>Garrison access makes these very convenient.</td></tr>
+          <tr><td>Celestial Tournament</td><td>5×</td><td>Once per week</td><td>Requires full roster of level 25s. Big XP payout.</td></tr>
+          <tr><td>Wild Pet Battles</td><td>1×</td><td>Unlimited</td><td>Last resort. Much slower than any tamer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card mt-m" style="border-color:rgba(201,168,76,0.4);">
+      <div class="step-title" style="margin-bottom:10px;">Recommended Carry Team for Squirt</div>
+      <p style="font-size:15px; line-height:1.7; color:var(--text);">
+        <strong class="teal">Ravenous Prideling + Widget the Departed</strong> — Fastest known strategy, completes in ~70 seconds. Fully reliable, safe for level 1 carries.<br><br>
+        Alternate: <strong class="teal">S/S Bronze Whelpling + Widget the Departed</strong> — 11 turns, also works for level 1 carries, slightly more RNG-dependent but fast.<br><br>
+        After each fight, use the free healer NPC next to Squirt, then re-engage immediately. With Rematch + TD-Scripts + UltraSquirt addon, you press <strong class="gold">spacebar once</strong> to complete the entire loop.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- PET RANKINGS -->
+<!-- ════════════════════════════════════════ -->
+<section id="pets">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter III</div>
+      <h2 class="section-title">Pet Tier List & Full Rankings</h2>
+      <p class="section-desc">Ranked by overall power, versatility, and impact in both PvE and PvP. 2025–2026 meta.</p>
+    </div>
+
+    <!-- S TIER -->
+    <div class="tier-section">
+      <div class="tier-label">
+        <div class="tier-badge s">S</div>
+        <div>
+          <div class="tier-title">S-Tier — Essential. Get these first.</div>
+          <div class="tier-sub">These pets form the backbone of nearly every high-performance team.</div>
+        </div>
+      </div>
+
+      <div class="pet-list">
+
+        <!-- #1 Anubisath Idol -->
+        <div class="pet-row">
+          <div class="pet-rank rank-1">#1</div>
+          <div class="pet-info">
+            <div class="pet-name">Anubisath Idol</div>
+            <div class="pet-meta">
+              <span class="tag tag-type">Humanoid</span>
+              <span class="tag tag-pve">PvE King</span>
+              <span class="tag tag-pvp">PvP Viable</span>
+            </div>
+            <div class="pet-desc">The single most useful PvE pet in the entire game. Sandstorm provides a team-wide damage reduction shield AND sets weather. Stoneskin further reduces incoming damage. Nearly unkillable, solo-tanks entire tamer teams, and the humanoid passive heals 4% HP every time it deals damage. It can carry a level 1 pet through many fights on its own.</div>
+            <div class="pet-details">
+              <div class="detail-block">
+                <div class="detail-label">Key Abilities</div>
+                <div class="ability-list">
+                  <div class="ability-item"><strong>Sandstorm</strong> — Blocks 50% of damage, sets weather (+25% Elemental dmg)</div>
+                  <div class="ability-item"><strong>Stoneskin</strong> — Reduces all damage taken for 5 rounds</div>
+                  <div class="ability-item"><strong>Crush / Deflection</strong> — Reliable damage + dodge</div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Where to Get</div>
+                <div class="detail-val">Drops from <strong>Emperor Vek'lor</strong> in Temple of Ahn'Qiraj (AQ40). ~21.7% drop rate. Solo it in 10 minutes. Can also be caged and bought on the Auction House (2,000–8,000g depending on server).</div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Best Breed / Use</div>
+                <div class="detail-val"><strong>Any breed works</strong> — stats matter less than the abilities. Use as your tank/support. Pairs with Emerald Proto-Whelp for extreme durability on PvE teams. Best counter for Undead and Beast teams.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pet-score">
+            <div class="score-val">99</div>
+            <div class="score-label">Power Score</div>
+          </div>
+        </div>
+
+        <!-- #2 Unborn Val'kyr -->
+        <div class="pet-row">
+          <div class="pet-rank rank-2">#2</div>
+          <div class="pet-info">
+            <div class="pet-name">Unborn Val'kyr</div>
+            <div class="pet-meta">
+              <span class="tag tag-type">Undead</span>
+              <span class="tag tag-both">PvE + PvP</span>
+            </div>
+            <div class="pet-desc">The ultimate setup pet. Curse of Doom places a ticking bomb that explodes after 5 rounds. Haunt makes the Val'kyr "die" and possess the enemy, doing damage while invulnerable — then she resurrects in your backline ready to fight again. This is the most powerful ability chain in pet battles and anchors dozens of meta strategies.</div>
+            <div class="pet-details">
+              <div class="detail-block">
+                <div class="detail-label">Key Abilities</div>
+                <div class="ability-list">
+                  <div class="ability-item"><strong>Curse of Doom</strong> — 5-round delayed bomb, hits for massive damage</div>
+                  <div class="ability-item"><strong>Haunt</strong> — Val'kyr goes invulnerable, deals DoT, free swap, then resurfaces</div>
+                  <div class="ability-item"><strong>Unholy Ascension</strong> — Alt: sacrifice for +25% team damage 9 rounds</div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Where to Get</div>
+                <div class="detail-val">Wild capture in <strong>all Northrend zones</strong>: Borean Tundra, Dragonblight, Grizzly Hills, Howling Fjord, Icecrown, Sholazar Basin, Storm Peaks, Zul'Drak. Spawns immediately when one is captured — so server population doesn't matter. Cannot be caged.</div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Best Breed / Use</div>
+                <div class="detail-val"><strong>B/B or H/H</strong> — both work. Use as opener. Combo: Curse of Doom → Haunt → swap to Ikky → Black Claw → Flock. Haunt's DoT is doubled by Shattered Defenses. The free swap after Haunt is a tempo advantage no other pet provides.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pet-score">
+            <div class="score-val">97</div>
+            <div class="score-label">Power Score</div>
+          </div>
+        </div>
+
+        <!-- #3 Ikky -->
+        <div class="pet-row">
+          <div class="pet-rank rank-3">#3</div>
+          <div class="pet-info">
+            <div class="pet-name">Ikky</div>
+            <div class="pet-meta">
+              <span class="tag tag-type">Flying (Beast-type attacks)</span>
+              <span class="tag tag-pve">PvE Demolisher</span>
+            </div>
+            <div class="pet-desc">The highest single-burst damage dealer in PvE. Black Claw applies Shattered Defenses, amplifying every subsequent hit by 50%. Flock delivers 9 hits over 3 rounds (3 per round). The math is devastating. A single Black Claw + Flock combo with Val'kyr Haunt already on the target will one-shot nearly every boss pet in the game.</div>
+            <div class="pet-details">
+              <div class="detail-block">
+                <div class="detail-label">Key Abilities</div>
+                <div class="ability-list">
+                  <div class="ability-item"><strong>Black Claw</strong> — Applies Shattered Defenses: all hits +50% damage</div>
+                  <div class="ability-item"><strong>Flock</strong> — 9 hits over 3 rounds while Shattered Defenses is active</div>
+                  <div class="ability-item"><strong>Savage Talon</strong> — Finisher if target survives Flock</div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Where to Get</div>
+                <div class="detail-val">Free quest chain. Pick up <strong>Ikky's Egg</strong> at /way Spires of Arak 45.4, 36.6. Complete the short chain at Veil Terokk. Prerequisites: complete "The Kaliri Whisperer" first if the egg isn't at the waypoint.</div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Best Breed / Use</div>
+                <div class="detail-val"><strong>P/P breed</strong> for maximum Power stat. Glass cannon — bring it in after setup. Combo with Val'kyr (Haunt) or any DoT. See also <strong>Foulfeather</strong> (TWW quest pet) as a weaker but similar alternative if Ikky's quest is unavailable.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pet-score">
+            <div class="score-val">96</div>
+            <div class="score-label">Power Score</div>
+          </div>
+        </div>
+
+        <!-- #4 Iron Starlette -->
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#4</div>
+          <div class="pet-info">
+            <div class="pet-name">Iron Starlette</div>
+            <div class="pet-meta">
+              <span class="tag tag-type">Mechanical</span>
+              <span class="tag tag-pvp">PvP Dominant</span>
+              <span class="tag tag-pve">PvE Solid</span>
+            </div>
+            <div class="pet-desc">Wind-Up charges for one turn then unleashes a massive hit. Powerball both damages and increases your own speed each round it's used. With the Mechanical passive giving a free second life, this pet is incredibly hard to kill in PvP and delivers top-tier burst. Consistent S-tier PvP performer across multiple seasons.</div>
+            <div class="pet-details">
+              <div class="detail-block">
+                <div class="detail-label">Key Abilities</div>
+                <div class="ability-list">
+                  <div class="ability-item"><strong>Wind-Up</strong> — Charge for 1 round, then massive hit</div>
+                  <div class="ability-item"><strong>Powerball</strong> — Damage + speed ramp</div>
+                  <div class="ability-item"><strong>Mechanical passive</strong> — Resurrects at 20% HP once per fight</div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Where to Get</div>
+                <div class="detail-val">Drops from <strong>Garrison Invasions</strong> (Warlords of Draenor). Also available on the Auction House — usually affordable at 500–2,000g.</div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Best Breed / Use</div>
+                <div class="detail-val"><strong>H/H breed</strong> for maximum survivability in PvP. Strong against Beast teams. Mechanical resurrection makes it a nightmare to kill — opponents have to burn through it twice.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pet-score">
+            <div class="score-val">94</div>
+            <div class="score-label">Power Score</div>
+          </div>
+        </div>
+
+        <!-- #5 Chrominius -->
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#5</div>
+          <div class="pet-info">
+            <div class="pet-name">Chrominius</div>
+            <div class="pet-meta">
+              <span class="tag tag-type">Dragonkin</span>
+              <span class="tag tag-pve">PvE Closer</span>
+            </div>
+            <div class="pet-desc">The ultimate finisher. Howl doubles all damage taken by the target for 2 rounds. Surge of Power is a massive nuke with a 3-round cooldown. Together they reliably one-shot almost any target. Best used as the third pet on a team that has already softened the enemy — Howl + Surge frequently bypasses the 35% Magic cap damage limit since it's a single hit.</div>
+            <div class="pet-details">
+              <div class="detail-block">
+                <div class="detail-label">Key Abilities</div>
+                <div class="ability-list">
+                  <div class="ability-item"><strong>Howl</strong> — Target takes 100% extra damage for 2 rounds</div>
+                  <div class="ability-item"><strong>Surge of Power</strong> — Huge nuke, 3-round CD</div>
+                  <div class="ability-item"><strong>Ancient Blessing</strong> — Team heal option</div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Where to Get</div>
+                <div class="detail-val">Drops from <strong>Chromaggus</strong> in Blackwing Lair. About a 1-in-7 drop rate. Chromaggus is soloable. Also cageable and frequently on the AH for 1,000–3,000g.</div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Best Breed / Use</div>
+                <div class="detail-val"><strong>P/P or S/S</strong>. Bring as the last pet. Let your first two pets whittle the boss down, then Howl → Surge for the kill. Pairs perfectly with Val'kyr (Haunt procs before Surge) and Anubisath Idol (for stall).</div>
+              </div>
+            </div>
+          </div>
+          <div class="pet-score">
+            <div class="score-val">93</div>
+            <div class="score-label">Power Score</div>
+          </div>
+        </div>
+
+        <!-- #6 Anomalus -->
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#6</div>
+          <div class="pet-info">
+            <div class="pet-name">Anomalus</div>
+            <div class="pet-meta">
+              <span class="tag tag-type">Magic</span>
+              <span class="tag tag-pvp">PvP Terror 2025</span>
+            </div>
+            <div class="pet-desc">The breakout PvP star of 2025. Magic pets cannot be one-shot (no single hit can exceed 35% of their max HP), making them naturally anti-burst. Anomalus combines this defensive passive with a disruptive kit that has rocketed it to the top of PvP queues. Forum consensus: "Every season has its overlord — 2025 belongs to Anomalus."</div>
+            <div class="pet-details">
+              <div class="detail-block">
+                <div class="detail-label">Key Abilities</div>
+                <div class="ability-list">
+                  <div class="ability-item"><strong>Magic passive</strong> — Cannot take more than 35% max HP from any single hit</div>
+                  <div class="ability-item"><strong>Arcane Storm / Chaos</strong> — High-damage disruptive abilities</div>
+                </div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Where to Get</div>
+                <div class="detail-val">Drops from <strong>Anomalus</strong>, the boss in <strong>The Nexus dungeon</strong> (Northrend). Soloable at max level. Check the AH if the drop isn't cooperating.</div>
+              </div>
+              <div class="detail-block">
+                <div class="detail-label">Best Breed / Use</div>
+                <div class="detail-val">Best in PvP where opponents can't burst through the damage cap. Counter it with Mechanical pets (strong vs Magic) or multi-hit abilities that chip through the cap over time. Needs a counter-counter strategy if the enemy brings Mechanicals.</div>
+              </div>
+            </div>
+          </div>
+          <div class="pet-score">
+            <div class="score-val">92</div>
+            <div class="score-label">Power Score</div>
+          </div>
+        </div>
+
+      </div><!-- end pet-list -->
+    </div><!-- end s-tier -->
+
+    <!-- A TIER -->
+    <div class="tier-section">
+      <div class="tier-label">
+        <div class="tier-badge a">A</div>
+        <div>
+          <div class="tier-title">A-Tier — Excellent. Strong in most situations.</div>
+          <div class="tier-sub">Build a complete roster from these alongside your S-tier core.</div>
+        </div>
+      </div>
+
+      <div class="pet-list">
+
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#7</div>
+          <div class="pet-info">
+            <div class="pet-name">Zandalari Raptors (Kneebiter / Footslasher / Toenibbler)</div>
+            <div class="pet-meta"><span class="tag tag-type">Beast</span><span class="tag tag-pve">PvE Burst</span></div>
+            <div class="pet-desc">The Ikky-adjacent option that's wild-capturable. Black Claw + Hunting Party delivers the same Shattered Defenses + multi-hit combo. Slightly slower cadence than Ikky but still devastates single targets. Great if you want a second Black Claw pet on different teams.</div>
+            <div class="pet-details">
+              <div class="detail-block"><div class="detail-label">Key Abilities</div><div class="ability-list"><div class="ability-item"><strong>Black Claw</strong> — Shattered Defenses debuff</div><div class="ability-item"><strong>Hunting Party</strong> — Multi-hit stampede</div></div></div>
+              <div class="detail-block"><div class="detail-label">Where to Get</div><div class="detail-val">Wild capture on <strong>Isle of Giants</strong> (Pandaria). All three variants are different pets — collect all for flexibility.</div></div>
+              <div class="detail-block"><div class="detail-label">Best Breed</div><div class="detail-val"><strong>P/P</strong> for maximum burst. Pair with Val'kyr exactly as you would Ikky.</div></div>
+            </div>
+          </div>
+          <div class="pet-score"><div class="score-val">90</div><div class="score-label">Power Score</div></div>
+        </div>
+
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#8</div>
+          <div class="pet-info">
+            <div class="pet-name">Teroclaw Hatchling</div>
+            <div class="pet-meta"><span class="tag tag-type">Flying</span><span class="tag tag-pve">PvE Tank</span><span class="tag tag-pvp">PvP Solid</span></div>
+            <div class="pet-desc">The tankiest Flying pet in the game. Nature's Ward is a self-heal on a short cooldown. Dodge avoids one attack entirely. Alpha Strike is a fast reliable hit. This pet solo-tanks entire PvE tamer teams and stalls PvP opponents indefinitely. Was formerly S-tier in PvP; still elite in PvE.</div>
+            <div class="pet-details">
+              <div class="detail-block"><div class="detail-label">Key Abilities</div><div class="ability-list"><div class="ability-item"><strong>Nature's Ward</strong> — Self-heal each round when below 50% HP</div><div class="ability-item"><strong>Dodge</strong> — Avoid all damage for 1 round</div><div class="ability-item"><strong>Alpha Strike</strong> — Fast reliable damage</div></div></div>
+              <div class="detail-block"><div class="detail-label">Where to Get</div><div class="detail-val">Wild capture in <strong>Spires of Arak</strong> (Warlords of Draenor). Multiple spawn points throughout the zone. Farmable in 10–15 minutes.</div></div>
+              <div class="detail-block"><div class="detail-label">Best Breed</div><div class="detail-val"><strong>P/B or S/S</strong>. Flying speed bonus above 50% HP makes this pet deceptively fast. Great as a staller while DoTs tick down.</div></div>
+            </div>
+          </div>
+          <div class="pet-score"><div class="score-val">89</div><div class="score-label">Power Score</div></div>
+        </div>
+
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#9</div>
+          <div class="pet-info">
+            <div class="pet-name">Mechanical Pandaren Dragonling</div>
+            <div class="pet-meta"><span class="tag tag-type">Mechanical</span><span class="tag tag-both">PvE + PvP</span></div>
+            <div class="pet-desc">The best budget pet in the game at any price point. Decoy blocks the next 2 attacks entirely (enemies waste 2 turns hitting nothing). Thunderbolt hits the entire enemy team. Breath is reliable single-target damage. Widely called the best gold-per-value pet in WoW — craft it or buy it for under 1,000g.</div>
+            <div class="pet-details">
+              <div class="detail-block"><div class="detail-label">Key Abilities</div><div class="ability-list"><div class="ability-item"><strong>Decoy</strong> — Blocks next 2 incoming attacks completely</div><div class="ability-item"><strong>Thunderbolt</strong> — Hits ALL enemy pets (backline damage!)</div><div class="ability-item"><strong>Breath</strong> — Reliable Dragonkin-type damage</div></div></div>
+              <div class="detail-block"><div class="detail-label">Where to Get</div><div class="detail-val">Crafted by <strong>Engineers</strong> (Engineering skill). Mats are cheap and always available. Buy it on the AH for under 1,000g if you don't have Engineering. Totally accessible to any player.</div></div>
+              <div class="detail-block"><div class="detail-label">Best Breed</div><div class="detail-val"><strong>P/B</strong>. Thunderbolt is why you're here — softening the backline before they swap in is a huge advantage in multi-pet fights and the Celestial Tournament.</div></div>
+            </div>
+          </div>
+          <div class="pet-score"><div class="score-val">88</div><div class="score-label">Power Score</div></div>
+        </div>
+
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#10</div>
+          <div class="pet-info">
+            <div class="pet-name">Gilnean Raven / Dark Whelpling Crow</div>
+            <div class="pet-meta"><span class="tag tag-type">Flying</span><span class="tag tag-pvp">PvP Reliable</span></div>
+            <div class="pet-desc">Call Darkness changes weather so all Nocturnal Strike attacks hit with near 100% accuracy — and they deal increased damage. Both abilities together are a devastating 2-turn nuke combo. Also synergizes perfectly with any Undead pet that has Nocturnal Strike. Core component of Darkness team comps.</div>
+            <div class="pet-details">
+              <div class="detail-block"><div class="detail-label">Key Abilities</div><div class="ability-list"><div class="ability-item"><strong>Call Darkness</strong> — Weather that boosts Nocturnal Strike hit/damage</div><div class="ability-item"><strong>Nocturnal Strike</strong> — Lands near-guaranteed big hit in Darkness</div><div class="ability-item"><strong>Peck</strong> — Filler fast attack</div></div></div>
+              <div class="detail-block"><div class="detail-label">Where to Get</div><div class="detail-val"><strong>Gilnean Raven</strong>: Alliance-only vendor in Gilneas starting zone. <strong>Crow</strong>: Wild capture in Deadwind Pass (near Karazhan). Both pets are identical in ability — get whichever is easier for your faction.</div></div>
+              <div class="detail-block"><div class="detail-label">Best Breed</div><div class="detail-val"><strong>S/S</strong> for maximum speed — going first matters a lot for setting up Darkness before the opponent acts. Pair with Bone Serpent or Dread Hatchling for the classic Darkness combo team.</div></div>
+            </div>
+          </div>
+          <div class="pet-score"><div class="score-val">87</div><div class="score-label">Power Score</div></div>
+        </div>
+
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#11</div>
+          <div class="pet-info">
+            <div class="pet-name">Spirit Crab</div>
+            <div class="pet-meta"><span class="tag tag-type">Aquatic / Undead abilities</span><span class="tag tag-pvp">PvP Anchor</span></div>
+            <div class="pet-desc">The definition of a wall pet. Shell Shield dramatically reduces incoming damage. Snap hits reliably. As an Aquatic-family pet, it receives reduced DoT damage (50% less from harmful DoTs) — making it a natural counter to Haunt-based strategies. The Undead passive (survives one extra round after death) makes it even harder to kill.</div>
+            <div class="pet-details">
+              <div class="detail-block"><div class="detail-label">Key Abilities</div><div class="ability-list"><div class="ability-item"><strong>Shell Shield</strong> — Massive damage reduction aura</div><div class="ability-item"><strong>Snap</strong> — Consistent Aquatic damage</div><div class="ability-item"><strong>Whirlpool</strong> — 2-round delayed damage hit</div></div></div>
+              <div class="detail-block"><div class="detail-label">Where to Get</div><div class="detail-val">Wild capture in <strong>Kelp'thar Forest</strong> and other Vashj'ir zones (Cataclysm underwater areas). Also found in some Pandaria coastal zones.</div></div>
+              <div class="detail-block"><div class="detail-label">Best Breed</div><div class="detail-val"><strong>H/H</strong> for maximum health pool. Use as your PvP stall pet. Counters Val'kyr-based teams through Aquatic's DoT resistance. One of the best anti-meta picks.</div></div>
+            </div>
+          </div>
+          <div class="pet-score"><div class="score-val">86</div><div class="score-label">Power Score</div></div>
+        </div>
+
+        <div class="pet-row">
+          <div class="pet-rank rank-n">#12</div>
+          <div class="pet-info">
+            <div class="pet-name">Emerald Proto-Whelp</div>
+            <div class="pet-meta"><span class="tag tag-type">Dragonkin</span><span class="tag tag-pve">PvE Utility</span></div>
+            <div class="pet-desc">The Anubisath Idol's best friend. Proto-Strike is a high-damage Dragonkin ability. Emerald Bite hits hard. Ancient Blessing heals the entire team. Most importantly, it's the best pet for capturing other wild pets — use Weakening Blow (brings target to 1 HP without killing) to set up safe trapping.</div>
+            <div class="pet-details">
+              <div class="detail-block"><div class="detail-label">Key Abilities</div><div class="ability-list"><div class="ability-item"><strong>Weakening Blow</strong> — Reduces target to exactly 1 HP, perfect for captures</div><div class="ability-item"><strong>Ancient Blessing</strong> — Full team heal</div><div class="ability-item"><strong>Emerald Bite</strong> — Solid damage</div></div></div>
+              <div class="detail-block"><div class="detail-label">Where to Get</div><div class="detail-val">Wild capture in <strong>Sholazar Basin</strong> (Northrend). Multiple spawn areas. Hunt for Rare quality — the P/P breed version is considered the strongest Dragonkin pet in the game by many players.</div></div>
+              <div class="detail-block"><div class="detail-label">Best Breed</div><div class="detail-val"><strong>P/P</strong> for raw power. Pairs with Anubisath Idol for the classic "Idol duo" that can beat most Pandaria tamers. Also keep one leveled for capturing new pets — Weakening Blow is irreplaceable.</div></div>
+            </div>
+          </div>
+          <div class="pet-score"><div class="score-val">85</div><div class="score-label">Power Score</div></div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- B TIER -->
+    <div class="tier-section">
+      <div class="tier-label">
+        <div class="tier-badge b">B</div>
+        <div>
+          <div class="tier-title">B-Tier — Situationally excellent. Specialists and niche picks.</div>
+          <div class="tier-sub">These pets shine in specific matchups or serve crucial team roles.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Pet</th><th>Type</th><th>Best Role</th><th>Why It's Good</th><th>How to Get</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="dim">13</td><td class="gold">Bone Serpent</td><td>Undead</td><td>PvP Combo</td><td>Unique Bone Barrage ability. Core of the "Golden Trio" (Bone Serpent + Servant of Demidos + Dread Hatchling). Wins ~70% of PvP without prep.</td><td>Drop from Bonewhite Broodmother (Shadowlands) or AH</td></tr>
+            <tr><td class="dim">14</td><td class="gold">Servant of Demidos</td><td>Magic</td><td>PvP Utility</td><td>Part of the Golden Trio. Magic damage cap prevents early deaths. Synergizes with Darkness combos.</td><td>Drops from Demidos rare in Shadowmoon Valley (WoD)</td></tr>
+            <tr><td class="dim">15</td><td class="gold">Dread Hatchling</td><td>Flying/Undead</td><td>PvP Combo</td><td>Works with Bone Serpent's Bone Barrage + Call Darkness. Flexible role in Darkness combo teams.</td><td>Traveler's Pet Supplies from Erris the Collector (WoD Garrison)</td></tr>
+            <tr><td class="dim">16</td><td class="gold">Magical Crawdad</td><td>Aquatic</td><td>PvE Sustain</td><td>Wish heals for a massive amount after 1-round delay. Renewing Mists team-wide HoT. Excellent for Celestial Tournament where sustain matters across multiple fights.</td><td>Rare catch from Mr. Pinchy in Terokkar Forest fishing pools</td></tr>
+            <tr><td class="dim">17</td><td class="gold">Nether Faerie Dragon</td><td>Dragonkin</td><td>PvE Versatile</td><td>Moonfire + Arcane Blast deals strong Flying-type damage. Evanescence dodge. Good against Magic/Dragonkin heavy tamer teams.</td><td>Wild capture in Feralas (multiple spawn points)</td></tr>
+            <tr><td class="dim">18</td><td class="gold">Darkmoon Zeppelin</td><td>Mechanical</td><td>PvE AoE</td><td>Decoy + Thunderbolt (identical to Mech Pandaren Dragonling but easier for non-engineers). Missile damage. Bomb ability for burst.</td><td>Darkmoon Faire vendor during Faire week, ~90 Darkmoon Prize Tickets</td></tr>
+            <tr><td class="dim">19</td><td class="gold">Kun-Lai Runt</td><td>Humanoid</td><td>PvP Stun</td><td>Deep Freeze stuns on a short cooldown. Takedown hits hard after a stun. Easy to farm in Kun-Lai Summit and popular for PvP stun-lock combos.</td><td>Wild capture in Kun-Lai Summit (Pandaria) — abundant</td></tr>
+            <tr><td class="dim">20</td><td class="gold">Lil' Ragnaros</td><td>Elemental</td><td>PvE Damage</td><td>Magma Trap is a delayed burst hit. Sons of the Flame summons persistent damage. Ignores negative weather (Elemental passive). Fun and powerful.</td><td>Blizzard Store — paid pet (~$10)</td></tr>
+            <tr><td class="dim">21</td><td class="gold">Blossoming Ancient / Broot</td><td>Elemental</td><td>PvP Ramp</td><td>Photosynthesis heals passively, Autumn Breeze buffs team. Long fights favor this pet. Strong sustain-ramp style in PvP.</td><td>Broot: Grove Warden companion. Blossoming Ancient: Blizzard Store</td></tr>
+            <tr><td class="dim">22</td><td class="gold">Snarly</td><td>Beast</td><td>PvE vs Critters</td><td>Free to capture. Blood in the Water hits VERY hard against bleeding targets. Use Rip first, then Blood in the Water for massive burst. Great against critter-heavy content.</td><td>Wild capture in Burning Steppes / Borean Tundra (crocolisk family)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- TYPE MATCHUPS -->
+<!-- ════════════════════════════════════════ -->
+<section id="matchups">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter IV</div>
+      <h2 class="section-title">Complete Type Matchup Chart</h2>
+      <p class="section-desc">Strong attacks deal +50% damage. Weak attacks deal -33% damage. A pet's family and its ability types are SEPARATE — master both.</p>
+    </div>
+
+    <div class="card" style="margin-bottom:32px; border-color:rgba(201,168,76,0.4);">
+      <p style="font-size:15px; line-height:1.7; color:var(--text);">
+        <strong class="gold">Critical distinction:</strong> A pet has a <em>family type</em> (determines what damages it more/less) and <em>ability types</em> (determines what its attacks are strong/weak against). A Beast pet with Elemental abilities takes extra damage from Mechanical attacks (Beast weakness) BUT its abilities hit Mechanical pets harder (Elemental strength). Always check both.
+      </p>
+    </div>
+
+    <div class="matchup-grid">
+      <div class="matchup-card">
+        <div class="matchup-name">🌊 Aquatic</div>
+        <div class="matchup-passive">Harmful DoT effects reduced by 50%. Nearly immune to Haunt/Curse of Doom strategies.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Elemental</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Magic</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Flying abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Undead abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">🐺 Beast</div>
+        <div class="matchup-passive">Deals 25% extra damage when below 50% HP. More dangerous when cornered — don't let Beasts get low without a plan.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Critter</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Flying</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Mechanical abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Critter abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">🐇 Critter</div>
+        <div class="matchup-passive">Immune to stun, root, and sleep effects. Impossible to crowd-control in PvP — makes CC-heavy strategies useless against Critters.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Undead</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Humanoid</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Beast abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Elemental abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">🐉 Dragonkin</div>
+        <div class="matchup-passive">Deals 50% bonus damage the round AFTER dropping a target below 50% HP. Spikes hard on the kill shot — plan your rotations around it.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Magic</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Undead</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Humanoid abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Flying abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">🔥 Elemental</div>
+        <div class="matchup-passive">Ignores ALL negative weather effects — but opponents still benefit from positive weather. Always benefits from friendly weather while being immune to enemy weather debuffs.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Mechanical</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Critter</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Aquatic abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Mechanical abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">🦅 Flying</div>
+        <div class="matchup-passive">Gain 50% extra speed while above 50% HP. Often acts first when healthy — use this to set up weather or abilities before opponents can react.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Aquatic</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Dragonkin</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Magic abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Beast abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">👤 Humanoid</div>
+        <div class="matchup-passive">Recover 4% of maximum HP each round they deal damage. Steady self-healing makes them deceptively durable in long fights — the Anubisath Idol is the prime example.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Dragonkin</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Beast</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Undead abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Critter abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">✨ Magic</div>
+        <div class="matchup-passive">Cannot take more than 35% of max HP from any single hit. Hard counter to burst damage — no one-shots possible. Makes PvP burst strategies largely useless against Magic pets.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Flying</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Mechanical</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Dragonkin abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Aquatic abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">⚙️ Mechanical</div>
+        <div class="matchup-passive">Resurrect once per battle at 20% HP after being killed. Every fight, your opponent has to kill a Mechanical pet TWICE. Unmatched value in PvP.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Beast</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Elemental</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Elemental abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Magic abilities</span></div>
+      </div>
+
+      <div class="matchup-card">
+        <div class="matchup-name">💀 Undead</div>
+        <div class="matchup-passive">After reaching 0 HP, survive for 1 more round and deal full damage while immortal. Always gets a final move — build your rotation to maximize this guaranteed last action.</div>
+        <div class="matchup-row"><span class="matchup-label">Attacks strong vs</span><span class="match-tag match-strong">Humanoid</span></div>
+        <div class="matchup-row"><span class="matchup-label">Attacks weak vs</span><span class="match-tag match-dmg">Aquatic</span></div>
+        <div class="matchup-row"><span class="matchup-label">Takes extra dmg from</span><span class="match-tag match-weak">Critter abilities</span></div>
+        <div class="matchup-row"><span class="matchup-label">Resists dmg from</span><span class="match-tag match-strong">Dragonkin abilities</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- COMBOS -->
+<!-- ════════════════════════════════════════ -->
+<section id="combos">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter V</div>
+      <h2 class="section-title">Best Team Compositions & Combos</h2>
+      <p class="section-desc">These are the strategies that define the meta. Learn the rotation, not just the pets.</p>
+    </div>
+
+    <div class="combo-list">
+
+      <div class="combo">
+        <div>
+          <div class="combo-name">The Val'kyr Blitz</div>
+          <div class="combo-pets">Unborn Val'kyr + Ikky + Chrominius</div>
+          <div class="combo-how">The most universally powerful PvE team. This combo can beat nearly every single-boss encounter and most tamer teams. Val'kyr sets up two layers of amplification, Ikky explodes the target, Chrominius cleans up anything that survives.</div>
+        </div>
+        <div class="combo-use">
+          <div class="combo-use-label">Rotation</div>
+          <ol class="combo-steps">
+            <li>Val'kyr: Curse of Doom (5-round bomb starts ticking)</li>
+            <li>Val'kyr: Haunt (invulnerable, DoT + free swap)</li>
+            <li>Ikky enters: Black Claw (Shattered Defenses)</li>
+            <li>Ikky: Flock (9 hits, all amplified 50% + Haunt DoT doubled)</li>
+            <li>If alive: Chrominius Howl → Surge of Power (kill shot)</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="combo">
+        <div>
+          <div class="combo-name">The Golden Trio</div>
+          <div class="combo-pets">Bone Serpent + Servant of Demidos + Dread Hatchling</div>
+          <div class="combo-how">The reliable PvP team that wins ~70% of matches without specific preparation. Magic passive prevents one-shots on Demidos. Bone Barrage + Darkness synergy creates consistent pressure. Wins by tempo, not burst — this team outlasts most opponents.</div>
+        </div>
+        <div class="combo-use">
+          <div class="combo-use-label">General Strategy</div>
+          <ol class="combo-steps">
+            <li>Assess the opponent's first pet type</li>
+            <li>Open with Bone Serpent if they're Humanoid</li>
+            <li>Use Dread Hatchling for Call Darkness setup</li>
+            <li>Servant of Demidos as tanky flex / last resort</li>
+            <li>Counter-swap based on type matchups each round</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="combo">
+        <div>
+          <div class="combo-name">Darkness Nuke</div>
+          <div class="combo-pets">Gilnean Raven + Any Undead with Nocturnal Strike</div>
+          <div class="combo-how">Call Darkness changes weather — Nocturnal Strike becomes near-unavoidable and deals heavy damage. Two pets sharing this weather + ability combination deal massive burst. Counter: don't bring Flying pets against this comp (Magic deals bonus damage to Flying).</div>
+        </div>
+        <div class="combo-use">
+          <div class="combo-use-label">Rotation</div>
+          <ol class="combo-steps">
+            <li>Raven: Call Darkness (weather is now active)</li>
+            <li>Raven: Nocturnal Strike (near-guaranteed huge hit)</li>
+            <li>If Raven dies: partner Undead uses Nocturnal Strike in darkness</li>
+            <li>Keep weather up — re-apply Call Darkness if it fades</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="combo">
+        <div>
+          <div class="combo-name">Howl Bomb</div>
+          <div class="combo-pets">Chrominius + Any tanky setup pet</div>
+          <div class="combo-how">The one-shot closer. Use a tanky pet to survive until Chrominius can safely enter. Howl doubles all damage the target takes. Surge of Power is the finishing nuke. Most targets in PvE don't survive this combination. Works even on Magic pets — single hit, so the 35% cap applies, but if you've already chipped them down it doesn't matter.</div>
+        </div>
+        <div class="combo-use">
+          <div class="combo-use-label">Rotation</div>
+          <ol class="combo-steps">
+            <li>Setup pet stalls / DoTs / softens the target</li>
+            <li>Swap Chrominius in when safe</li>
+            <li>Howl (enemy takes 100% extra damage for 2 rounds)</li>
+            <li>Surge of Power (nuke — if it doesn't kill, nothing will)</li>
+            <li>Surge again next opportunity if cooldown resets</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="combo">
+        <div>
+          <div class="combo-name">Stampede + Bleed</div>
+          <div class="combo-pets">Blighted Squirrel / Any Bleed pet + Any Stampede pet</div>
+          <div class="combo-how">Less dependent on single-pet availability. Apply a Bleed effect (Woodchipper, Scratch with bleed), then use Stampede (hits 9 times over 3 rounds). Each stampede hit procs Shattered Defenses from the bleed. Great budget alternative to the Val'kyr + Ikky combo for players still building their roster.</div>
+        </div>
+        <div class="combo-use">
+          <div class="combo-use-label">Rotation</div>
+          <ol class="combo-steps">
+            <li>Bleed pet: Apply Woodchipper or Gnaw (bleed effect)</li>
+            <li>Bleed pet: Stampede (each hit amplified by Shattered Defenses)</li>
+            <li>Switch if Stampede pet dies mid-combo</li>
+            <li>Finish with a nuke pet if target survives</li>
+          </ol>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- PRO TIPS -->
+<!-- ════════════════════════════════════════ -->
+<section id="tips">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter VI</div>
+      <h2 class="section-title">Pro Tips & Advanced Knowledge</h2>
+      <p class="section-desc">The things most guides don't tell you — sourced from long-time players and the competitive community.</p>
+    </div>
+
+    <div class="tips-grid">
+      <div class="tip-card">
+        <div class="tip-icon">🧬</div>
+        <div class="tip-title">Breed IDs Matter More Than You Think</div>
+        <div class="tip-body">Every wild-captured pet has a "breed" determining its stat distribution — P/P maximizes Power, S/S maximizes Speed, H/H maximizes Health, B/B is balanced. For PvP, S/S pets act first and last in ties. For PvE burst, P/P is best. Check each top pet's ideal breed on wow-petguide.com before leveling.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🎯</div>
+        <div class="tip-title">Shattered Defenses: The Core Mechanic</div>
+        <div class="tip-body">When a pet has a bleed effect or Black Claw, incoming damage is amplified by 50%. This debuff is what makes Ikky/raptor + stampede so broken. Every tick of Haunt, every DoT, every hit of Flock gets boosted. Always apply this BEFORE your multi-hit abilities, never after.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🔄</div>
+        <div class="tip-title">Swapping is Free — Use It</div>
+        <div class="tip-body">Switching pets costs your action for that round but is sometimes the right play. If your active pet is about to die and a DoT is ticking, swap — the DoT keeps ticking. Swapping right before an opponent's big cooldown lands can waste their turn. Many strategies are built around forced swaps (like Val'kyr's Haunt).</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🎩</div>
+        <div class="tip-title">Get the Safari Hat Early</div>
+        <div class="tip-body">The Safari Hat is a permanent +10% pet XP hat obtained by completing the Tamer achievement series for each continent. Do Eastern Kingdoms, Kalimdor, Outland, and Northrend Tamers as early as possible — the hat compounds every single XP gain from that point forward. It's the best investment in pet battling.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">📦</div>
+        <div class="tip-title">Daily Sack of Pet Supplies</div>
+        <div class="tip-body">Completing the "grand master" tamer daily in each expansion zone rewards the Sack of Pet Supplies. This bag has a chance to contain Battle Stones, bandages, and rare pet drops. Do these every single day — over time they're how you upgrade vendor and drop pets to Rare quality without hunting wild versions.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🌦️</div>
+        <div class="tip-title">Weather Effects Change Everything</div>
+        <div class="tip-body">Weather buffs apply to ALL pets in battle. Sandstorm gives -50% hit but also boosts Elemental damage. Darkness enables Nocturnal Strike. Cleansing Rain boosts Aquatic abilities AND reduces DoT duration. Always check what weather an enemy sets — and plan your Elemental pets around ignoring the negative effects.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🏆</div>
+        <div class="tip-title">Celestial Tournament Strategy</div>
+        <div class="tip-body">The Celestial Tournament requires a full stable of level 25 pets since you can't heal between fights and pets stay injured round-to-round. Bring 15+ strong level 25s. The trick: each legendary celestial (Xu-Fu, Zao, Yen-Yen, Chi-Chi) has a specific counter team — Xu-Fu's Pet Guides has exact scripts for each.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">💰</div>
+        <div class="tip-title">Pet Trading for Profit</div>
+        <div class="tip-body">Cageable rare pets can be bought, leveled to 25, and resold on the AH at a markup. Pets like Anubisath Idol, Mechanical Pandaren Dragonling, and Spirit of Competition sell well when rare. Battle Stones on vendor-quality pets also add value. The pet AH cross-realm is a real market.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🛡️</div>
+        <div class="tip-title">PvP: Always Check Your Opponent's First Pet</div>
+        <div class="tip-body">In PvP queues, the first round of the match shows both teams' pets before abilities are chosen. Use this to figure out their type and probable strategy. If they open with a Mechanical, don't bring Elemental. If they have an Undead, pre-swap a Critter to the front. Reading the matchup before acting is the #1 PvP skill.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">⚡</div>
+        <div class="tip-title">Undead's Immortal Round: Plan Around It</div>
+        <div class="tip-body">When an Undead pet dies, it survives one more round while immortal. This is a guaranteed free action — build your rotation around it. The best play: use a high-damage cooldown on the immortal round (like Surge of Power or Flock) since you KNOW you'll survive to complete it regardless of incoming damage.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">🐾</div>
+        <div class="tip-title">Capture With Weakening Blow, Not Damage</div>
+        <div class="tip-body">Most pet abilities can accidentally kill a wild pet before you trap it. Use Emerald Proto-Whelp's Weakening Blow ability — it reduces the target to exactly 1 HP without killing it. Always carry one leveled Emerald Proto-Whelp in your collection specifically for capturing rare pets. It's irreplaceable for this job.</div>
+      </div>
+
+      <div class="tip-card">
+        <div class="tip-icon">📅</div>
+        <div class="tip-title">Calendar Events to Watch For</div>
+        <div class="tip-body">Pet Battle Bonus Event (2× XP), Darkmoon Faire (Treats + DMF Crow), Squirt rotation (every 15 days), Children's Week (unique pets via quests), Hallow's End / Noblegarden / Midsummer (holiday pet drops). Track all of these — they represent the biggest efficiency spikes in pet battling all year.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- ADDONS -->
+<!-- ════════════════════════════════════════ -->
+<section id="addons">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter VII</div>
+      <h2 class="section-title">Essential Addons</h2>
+      <p class="section-desc">The right addons turn hours of manual work into minutes of automation. Install these before anything else.</p>
+    </div>
+
+    <div class="addon-list">
+      <div class="addon">
+        <span class="addon-priority p-must">Must Have</span>
+        <div>
+          <div class="addon-name">Rematch</div>
+          <div class="addon-desc">Replaces your entire Pet Journal with a powerful team manager. Save team compositions per opponent, create leveling queues, filter by breed/quality/ability type. The single most important pet addon — nothing else comes close.</div>
+        </div>
+        <a class="addon-link" href="https://www.curseforge.com/wow/addons/rematch" target="_blank">CurseForge ↗</a>
+      </div>
+
+      <div class="addon">
+        <span class="addon-priority p-must">Must Have</span>
+        <div>
+          <div class="addon-name">TD-Scripts (Pet Battle Scripts)</div>
+          <div class="addon-desc">Works inside Rematch to automate individual fights. Write or import a script (from Xu-Fu's website) and the addon tells you which ability to press each round. One-button battles. Transforms repetitive tamer grinding into near-AFK activity.</div>
+        </div>
+        <a class="addon-link" href="https://www.curseforge.com/wow/addons/pet-battle-scripts" target="_blank">CurseForge ↗</a>
+      </div>
+
+      <div class="addon">
+        <span class="addon-priority p-must">Must Have</span>
+        <div>
+          <div class="addon-name">UltraSquirt</div>
+          <div class="addon-desc">Extends TD-Scripts to automate healing and re-engaging after each fight. Press spacebar: it heals your pets via the stable master NPC, then re-engages Squirt, then plays the fight. Full Squirt loop on one key. Game-changing for power-leveling sessions.</div>
+        </div>
+        <a class="addon-link" href="https://www.curseforge.com/wow/addons/ultrasquirt" target="_blank">CurseForge ↗</a>
+      </div>
+
+      <div class="addon">
+        <span class="addon-priority p-high">Recommended</span>
+        <div>
+          <div class="addon-name">PetTracker</div>
+          <div class="addon-desc">Shows pet spawn locations on your world map including vendor sources, rare spawns, and zone pets you haven't collected. Also displays breed IDs on pet tooltips and shows which abilities the opponent has selected mid-battle. Essential for collectors.</div>
+        </div>
+        <a class="addon-link" href="https://www.curseforge.com/wow/addons/pettracker" target="_blank">CurseForge ↗</a>
+      </div>
+
+      <div class="addon">
+        <span class="addon-priority p-high">Recommended</span>
+        <div>
+          <div class="addon-name">Battle Pet Daily Tamer</div>
+          <div class="addon-desc">Puts paw print icons on your world map for every daily tamer you haven't defeated that day. Hover for a list sorted by sack rewards. Never miss a daily tamer again — especially useful when working through the Pandaria and WoD tamer circuits.</div>
+        </div>
+        <a class="addon-link" href="https://www.curseforge.com/wow/addons/battle-pet-daily-tamer" target="_blank">CurseForge ↗</a>
+      </div>
+
+      <div class="addon">
+        <span class="addon-priority p-nice">Quality of Life</span>
+        <div>
+          <div class="addon-name">Annene</div>
+          <div class="addon-desc">Repositions the pet battle UI so all elements are centered below the battle rather than split across top and bottom of the screen. Dramatically improves readability during fights — especially on ultrawide monitors.</div>
+        </div>
+        <a class="addon-link" href="https://www.curseforge.com/wow/addons/annene" target="_blank">CurseForge ↗</a>
+      </div>
+
+      <div class="addon">
+        <span class="addon-priority p-nice">Quality of Life</span>
+        <div>
+          <div class="addon-name">PetTracker Broker</div>
+          <div class="addon-desc">Extension for PetTracker that integrates with broker addons (Titan Panel, etc.). Shows your collection count and next captures needed in your toolbar. Good if you use Titan Panel already.</div>
+        </div>
+        <a class="addon-link" href="https://www.curseforge.com/wow/addons/pettracker-broker" target="_blank">CurseForge ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!-- RESOURCES -->
+<!-- ════════════════════════════════════════ -->
+<section id="resources">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Chapter VIII</div>
+      <h2 class="section-title">Best External Resources</h2>
+      <p class="section-desc">These sites are bookmarks for life if you're serious about pet battles.</p>
+    </div>
+
+    <div class="resources-grid">
+      <a class="resource-card" href="https://xu-fu.com" target="_blank">
+        <div class="resource-name">Xu-Fu's Pet Guides</div>
+        <div class="resource-desc">The definitive strategy database. Every tamer, every world quest, every legendary — fully scripted strategies you can import directly into Rematch + TD-Scripts. Updated by the community constantly.</div>
+      </a>
+      <a class="resource-card" href="https://www.wowhead.com/battle-pets" target="_blank">
+        <div class="resource-name">Wowhead Pet Database</div>
+        <div class="resource-desc">Complete pet database with source information, ability lists, comments, and user strategies. The first place to look up any pet you don't recognize.</div>
+      </a>
+      <a class="resource-card" href="https://www.wow-petguide.com" target="_blank">
+        <div class="resource-name">WoW Pet Guide</div>
+        <div class="resource-desc">Comprehensive strategy site covering power leveling, PvP tier lists, Squirt dates calendar, and detailed individual pet analysis including best breeds.</div>
+      </a>
+      <a class="resource-card" href="https://www.warcraftpets.com" target="_blank">
+        <div class="resource-name">WarcraftPets</div>
+        <div class="resource-desc">Community hub for collectors. Track your collection, find rare pet spawn locations, read community battle tips, and browse top-rated pets by user votes.</div>
+      </a>
+      <a class="resource-card" href="https://www.reddit.com/r/wow/search/?q=pet+battle" target="_blank">
+        <div class="resource-name">r/wow Pet Battle Posts</div>
+        <div class="resource-desc">Active community discussion. Search for specific pets, strategies, or ask questions. The meta discussion here often surfaces new combos before guides are updated.</div>
+      </a>
+      <a class="resource-card" href="https://us.forums.blizzard.com/en/wow/c/pet-battles/162" target="_blank">
+        <div class="resource-name">Blizzard Pet Battle Forums</div>
+        <div class="resource-desc">Official forums with pinned guides, meta discussion, and direct Blizzard responses to bugs and balance changes. Good for tournament organization.</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>WoW Pet Battle Master Guide · Updated April 2026 · Data sourced from Wowhead, wow-petguide.com, WarcraftPets, and community sources</div>
+  <div style="margin-top:8px; color:rgba(138,128,112,0.5);">World of Warcraft is a trademark of Blizzard Entertainment</div>
+</footer>
+
+<script>
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav a');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav a[href="#${entry.target.id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
